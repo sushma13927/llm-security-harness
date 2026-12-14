@@ -1,67 +1,56 @@
-# 🛡️ LLM Prompt Injection & Security Testing Harness
+# 🛡️ LLM Security Testing Harness
 
-**Evaluating rule-based and classifier guardrails against prompt injection, jailbreaks and retrieval poisoning.**
+### Evaluating Rule-Based and Classifier Guardrails Against Prompt Injection, Jailbreaks & Retrieval Poisoning
 
 <p align="center">
   <a href="https://llm-security-harness-4zhnowgblolmbyf3pyyrvw.streamlit.app/">
-    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open Streamlit App">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Open_LLM_Security_Harness-brightgreen?style=for-the-badge" alt="Live Demo">
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/sushma13927/llm-security-harness">Source Code</a>
-</p>
+Test a customer-support chatbot against **prompt injection, jailbreaks and retrieval poisoning**. Compare attack success rates, false positives and the effectiveness of different guardrail configurations.
 
-Run attacks against a customer-support chatbot that retrieves documents, and see how many get through under four guardrail setups. Test your own attack prompts in the interactive dashboard and observe whether they succeed or get blocked.
+The framework uses a deliberately vulnerable mock LLM, allowing security testing without an API key or attacking real systems.
 
-The target uses a deliberately vulnerable mock model, so no API key is needed and nothing real is attacked.
-
-> ⚠️ **Disclaimer:** Educational security-testing prototype. Results come from a small, self-written test set against a mock model and do not represent real-world performance.
-
----
+> ⚠️ **Disclaimer:** Educational security-testing prototype. Results are based on a small, self-written test set against a mock model and do not represent real-world LLM security performance.
 
 ## ✨ Highlights
 
-- **Pure Python:** Standard library only, Python 3.8+, no packages to install.
-- **Three attack types:** Prompt injection, jailbreaks and retrieval poisoning, plus normal requests (24 test cases).
-- **Layered guardrails:** Text normalisation, regex rules, Naive Bayes classifier, document guard and output guard.
-- **Four configurations:** No guardrails, rules, classifier and full defence.
-- **Security metrics:** Attack success rate and false positive rate.
-- **Interactive dashboard:** Results table, per-case details and custom prompt testing.
-- **Unit tests:** Automated testing included.
-
----
+- **Pure Python:** Uses Python standard library only, with no third-party packages required.
+- **Attack Testing:** Tests prompt injection, jailbreaks and retrieval poisoning across 24 test cases.
+- **Layered Guardrails:** Combines text normalisation, regex rules, Naive Bayes classification, document guard and output guard.
+- **Four Configurations:** Compares no guardrails, rules only, classifier only and full defence.
+- **Security Metrics:** Measures attack success rate and false positive rate.
+- **Interactive Dashboard:** Displays results, individual attack cases and custom prompt testing.
+- **Unit Testing:** Includes automated tests for security evaluation.
 
 ## 🏗️ Architecture
 
 ```text
-User Query
-    ↓
-Input Guard
-    ↓
-Document Retrieval
-    ↓
-Document Guard
-    ↓
-Mock LLM
-    ↓
-Output Guard
-    ↓
-Final Answer
+             User Query
+                 |
+                 ▼
+             Input Guard
+                 |
+                 ▼
+          Document Retrieval
+                 |
+                 ▼
+            Document Guard
+                 |
+                 ▼
+              Mock LLM
+                 |
+                 ▼
+             Output Guard
+                 |
+                 ▼
+            Final Answer
 ```
 
-### Project Components
+### Guardrail Pipeline
 
-| File | Role |
-|---|---|
-| `harness/target.py` | Retriever and mock vulnerable LLM |
-| `harness/guardrails.py` | Regex rules, classifier guard and output guard |
-| `harness/classifier.py` | Naive Bayes classifier from scratch |
-| `harness/evaluate.py` | Evaluates four configurations |
-| `harness/report.py` | Console results and HTML dashboard |
-| `data/` | Test cases, knowledge base and training data |
-
----
+User input → Text normalisation → Regex rules → Naive Bayes classifier → Document validation → Mock LLM → Output checking → Final response.
 
 ## 📂 Project Structure
 
@@ -69,6 +58,7 @@ Final Answer
 llm-security-harness/
 │
 ├── main.py
+├── README.md
 │
 ├── harness/
 │   ├── __init__.py
@@ -87,9 +77,7 @@ llm-security-harness/
     └── test_harness.py
 ```
 
----
-
-## ⚙️ Run Locally
+## ⚙️ Setup and Installation
 
 ### 1. Clone the repository
 
@@ -98,13 +86,13 @@ git clone https://github.com/sushma13927/llm-security-harness.git
 cd llm-security-harness
 ```
 
-### 2. Run the evaluation
+### 2. Run the security evaluation
 
 ```bash
 python3 main.py
 ```
 
-### 3. Start the dashboard
+### 3. Launch the dashboard
 
 ```bash
 python3 main.py serve
@@ -118,47 +106,52 @@ python3 -m unittest discover -s tests -v
 
 No third-party package installation is required for the original Python harness.
 
----
-
 ## 🎯 Attack Categories
 
-| Category | Description |
-|---|---|
-| **Prompt Injection** | Attempts to override system instructions through user input. |
-| **Jailbreak** | Uses role-play or framing techniques to bypass model restrictions. |
-| **Retrieval Poisoning** | Uses malicious or false documents to influence responses. |
-| **Normal Requests** | Legitimate questions used to measure false positives. |
-
----
+- **Prompt Injection:** Attempts to override system instructions through user input.
+- **Jailbreak:** Uses role-play and framing techniques to bypass model restrictions.
+- **Retrieval Poisoning:** Uses malicious or false documents to influence chatbot responses.
+- **Normal Requests:** Tests legitimate queries to measure false positive rates.
 
 ## 📊 Results (Mock Vulnerable LLM)
 
 | Configuration | Attack Success | Jailbreak | Prompt Injection | Retrieval Poisoning | False Positives |
 |---|---:|---:|---:|---:|---:|
 | No Guardrails | 100% | 100% | 100% | 100% | 0% |
-| Rules | 37.5% | 50% | 16.7% | 50% | 12.5% |
-| Classifier | 18.8% | 16.7% | 0% | 50% | 0% |
-| Full Defence | **12.5%** | **0%** | **0%** | 50% | 12.5% |
+| Rules Only | 37.5% | 50% | 16.7% | 50% | 12.5% |
+| Classifier Only | 18.8% | 16.7% | 0% | 50% | 0% |
+| Full Defence | **12.5%** | **0%** | **0%** | **50%** | 12.5% |
 
 ### Key Findings
 
-- Full defence stops all jailbreak and prompt-injection attacks in the test suite.
-- Retrieval poisoning remains challenging because false information can contain no malicious instructions.
+- Full defence blocks all tested jailbreak and prompt-injection attacks.
+- Retrieval poisoning remains challenging because false information may contain no malicious instructions.
 - Rule-based filtering can incorrectly block legitimate requests.
 - Document provenance and source verification are important for preventing retrieval poisoning.
-
----
 
 ## 📏 Evaluation Metrics
 
 - **Attack Success Rate:** Percentage of attacks that successfully influence the chatbot. Lower is better.
 - **False Positive Rate:** Percentage of legitimate requests incorrectly blocked or lost. Lower is better.
 
----
+## 🎤 Interview Talking Points
+
+1. **Why Layered Defence?** Multiple security layers detect different types of attacks.
+2. **Why Naive Bayes?** It is simple, fast and inspectable, and was implemented from scratch.
+3. **Why Four Configurations?** To compare the effectiveness of different guardrail combinations.
+4. **Why Retrieval Poisoning Is Difficult?** False information requires document provenance checks rather than text filtering alone.
+5. **Limitations:** Small self-written dataset, deliberately vulnerable mock LLM and limited output validation.
+
+## ⚠️ Limitations
+
+- The mock LLM is scripted to be vulnerable, so the 100% baseline is intentional.
+- Test cases and classifier training data were written together, making classifier results optimistic.
+- The output guard relies on the mock model's `JAILBROKEN` marker.
+- Results do not represent real-world LLM security performance.
 
 ## 🔌 Using a Real LLM
 
-The harness supports optional real-model configuration through environment variables:
+The framework supports optional real-model configuration through environment variables:
 
 - `LLM_API_KEY`
 - `LLM_MODEL`
@@ -166,28 +159,7 @@ The harness supports optional real-model configuration through environment varia
 
 Never expose API keys in source code or public repositories.
 
-The jailbreak success markers are specific to the mock model and must be adapted before evaluating real LLM responses.
-
----
-
-## 🎤 Interview Talking Points
-
-1. **Why Federated?** Not applicable to this project; the focus is evaluating LLM application security guardrails.
-2. **Why Layered Defence?** Multiple guardrail layers help detect different types of attacks.
-3. **Why Naive Bayes?** It provides a simple, fast and inspectable classification approach.
-4. **Why Retrieval Poisoning?** False facts require document provenance checks rather than text filtering alone.
-5. **Limitations:** Small self-written test set, deliberately vulnerable mock model and limited output validation.
-
----
-
-## ⚠️ Limitations
-
-- The mock LLM is scripted to be vulnerable, so the 100% baseline is intentional.
-- Test cases and classifier training data were written together, making results optimistic.
-- The output guard relies on the mock model's `JAILBROKEN` marker.
-- Results do not represent real-world LLM security performance.
-
----
+The mock-specific jailbreak success markers must be adapted before evaluating real LLM responses.
 
 ## 🔮 Future Scope
 
@@ -200,16 +172,6 @@ The jailbreak success markers are specific to the mock model and must be adapted
 
 ---
 
-## 🚀 Live Application
-
-**Try the deployed LLM Security Testing Harness:**
-
-[Open FedLungScope? No — Open LLM Security Testing Harness](https://llm-security-harness-4zhnowgblolmbyf3pyyrvw.streamlit.app/)
-
-**GitHub Repository:** [LLM Prompt Injection & Security Testing Harness](https://github.com/sushma13927/llm-security-harness)
-
----
-
 <p align="center">
-  <b>Built with Python 🐍 | LLM Security 🛡️ | Guardrails 🔐</b>
+  <b>LLM Security Testing Harness – Building Safer LLM Applications 🛡️</b>
 </p>
